@@ -1,0 +1,11 @@
+# OS junk
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+
+# Slurm logs
+env/logs/
+slurm-*.out
