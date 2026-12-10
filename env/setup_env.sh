@@ -1,15 +1,12 @@
-#!/bin/bash
-# Build the ERGOcr environment on MIT ORCD Engaging.
-# Run on a login node (installs only; no GPU needed to install).
-#   bash env/setup_env.sh
+# Build the ERGOcr environment 
 set -euo pipefail
 
-ENV_DIR="$HOME/orcd/scratch/envs/ergocr"   # scratch, per ORCD docs (not pool, not home)
+ENV_DIR="$HOME/orcd/scratch/envs/ergocr"   
 
 module load miniforge/25.11.0-0
 mkdir -p "$(dirname "$ENV_DIR")"
 
-# Python 3.11: supported by torch 2.7 and paddlepaddle-gpu 3.0.0
+
 mamba create -y -p "$ENV_DIR" python=3.11 pip
 source activate "$ENV_DIR"
 
@@ -30,7 +27,7 @@ pip install paddlepaddle-gpu==3.0.0 -i https://www.paddlepaddle.org.cn/packages/
 pip install "paddleocr==3.0.0"
 
 # 5) Script's other imports
-pip install openai pandas matplotlib
+pip install pandas matplotlib
 
 # 6) Resolve the opencv duplicate (ultralytics wants opencv-python, paddlex wants contrib)
 pip uninstall -y opencv-python opencv-python-headless opencv-contrib-python || true
