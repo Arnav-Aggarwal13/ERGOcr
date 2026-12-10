@@ -26,6 +26,14 @@ The full write-up is in `paper/ErgOCR_Paper.pdf`.
 2. **Find the table** (`create_table`): Hough lines locate the header line, then the row and column grid lines are placed relative to it and snapped onto real edges.
 3. **Read the cells** (`preform_ocr_table`): each cell is cropped and read with PaddleOCR (`PP-OCRv5_server_rec`). The text is cleaned per column (times reformatted to `M:SS.s`, dates normalised, stroke rate digits only), the expected number of rows is worked out from the workout description (e.g. `3x2500m`, `4000m`, `20:00`), and everything is assembled into a CSV string.
 
+**Finding the screen (step 1).** Left to right: the original photo, the YOLO detection (green box), the padded crop, the edge map, the contour hulls with the four screen corners picked out, and the final perspective-warped screen.
+
+![Screen finding pipeline: original photo, YOLO box, crop, edge map, corner detection, warped screen](docs/screen_finder_fig.png)
+
+**Reading the table (steps 2 and 3).** (1) The table grid is drawn on the warped image, (2) each cell is cropped on its own, and (3) each crop is read with OCR and reformatted into the CSV structure.
+
+![OCR process: structured table, cropped cells, CSV output](docs/ocr_process_fig.png)
+
 If one image fails, its CSV contains an `ERROR: ...` line and the run continues.
 
 **OCR model:** this uses Paddle's released pre-trained recognition model, downloaded automatically on first run. The original fine-tuned weights I seem to have misplaced or accidently deleted, so accuracy may be somewhat lower than in the paper.
