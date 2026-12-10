@@ -42,7 +42,7 @@ Currently only configured to run MIT Engaging Cluster
 
 ### On the MIT ORCD Engaging cluster
 
-Build the environment (a CPU job, about 8 minutes). It is created in `~/orcd/scratch/envs/ergocr`:
+Build the environment. It is created in `~/orcd/scratch/envs/ergocr`:
 
 ```bash
 sbatch env/build_env.sbatch
