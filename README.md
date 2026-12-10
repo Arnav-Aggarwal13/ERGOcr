@@ -34,8 +34,6 @@ The full write-up is in `paper/ErgOCR_Paper.pdf`.
 
 ![OCR process: structured table, cropped cells, CSV output](docs/ocr_process_fig.png)
 
-If one image fails, its CSV contains an `ERROR: ...` line and the run continues.
-
 **OCR model:** this uses Paddle's released pre-trained recognition model, downloaded automatically on first run. The original fine-tuned weights I seem to have misplaced or accidently deleted, so accuracy may be somewhat lower than in the paper.
 
 ## Setup
